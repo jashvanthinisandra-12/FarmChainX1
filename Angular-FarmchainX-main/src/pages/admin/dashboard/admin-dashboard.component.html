@@ -1,0 +1,29 @@
+<div class="container mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-lg font-semibold text-gray-700">Total Farmers</h2>
+      <p class="text-3xl font-bold text-blue-600 mt-2">{{ totalFarmers() }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-lg font-semibold text-gray-700">Total Distributors</h2>
+      <p class="text-3xl font-bold text-green-600 mt-2">{{ totalDistributors() }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-lg font-semibold text-gray-700">Total Consumers</h2>
+      <p class="text-3xl font-bold text-yellow-600 mt-2">{{ totalConsumers() }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-lg font-semibold text-gray-700">Total Trace Records</h2>
+      <p class="text-3xl font-bold text-purple-600 mt-2">{{ totalTraceRecords() }}</p>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Welcome, Administrator!</h2>
+      <p class="text-gray-600">
+        From this panel, you can manage all users, oversee traceability records, and ensure the smooth operation of the FarmChainX ecosystem. 
+        Use the navigation on the left to access different sections.
+      </p>
+  </div>
+</div>

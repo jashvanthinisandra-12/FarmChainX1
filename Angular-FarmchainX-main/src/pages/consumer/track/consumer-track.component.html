@@ -1,0 +1,36 @@
+<div class="container mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Track Your Food</h1>
+
+  <div class="bg-white p-8 rounded-lg shadow-md max-w-2xl mx-auto">
+    <h2 class="text-xl font-semibold text-gray-700 mb-4">Enter Batch ID</h2>
+    <div class="flex gap-2">
+      <input type="text" #batchInput placeholder="e.g., BCH-1" class="form-input flex-grow">
+      <button (click)="trackBatch(batchInput.value)" class="button-style px-6 py-2">Track</button>
+    </div>
+  </div>
+
+  <div class="bg-white p-8 rounded-lg shadow-md max-w-2xl mx-auto mt-8">
+    <h3 class="text-lg font-semibold text-gray-600 mb-4">Trace History for: {{ trackedBatchId() || 'N/A' }}</h3>
+    @if(traceHistory().length > 0) {
+      <ol class="relative border-l border-gray-200">
+        @for(record of traceHistory(); track record.id) {
+          <li class="mb-10 ml-4">
+            <div class="absolute w-3 h-3 bg-gray-400 rounded-full mt-1.5 -left-1.5 border border-white"></div>
+            <time class="mb-1 text-sm font-normal leading-none text-gray-400">{{ record.timestamp.toLocaleString() }}</time>
+            <h3 class="text-lg font-semibold text-gray-900">{{ record.eventType }}</h3>
+            <p class="text-base font-normal text-gray-500">Location: {{ record.location }}</p>
+            <p class="text-sm text-gray-500">Handled by: {{ record.handledBy }}</p>
+          </li>
+        }
+      </ol>
+    } @else {
+      <p class="text-center text-gray-500 p-4 border rounded-md">
+        @if(searchPerformed()){
+            No trace history found for this batch ID.
+        } @else {
+            Enter a batch ID and click Track to see its history.
+        }
+      </p>
+    }
+  </div>
+</div>

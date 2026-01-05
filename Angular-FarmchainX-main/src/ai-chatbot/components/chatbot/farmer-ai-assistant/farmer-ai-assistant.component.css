@@ -1,0 +1,272 @@
+/* ===== Overlay ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+}
+
+/* ===== Popup ===== */
+.assistant {
+  position: fixed;
+  inset: 5%;
+  background: #ffffff;
+  z-index: 1001;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== Header ===== */
+.header {
+  background: #166534; /* dashboard green */
+  color: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== Body Layout ===== */
+.content {
+  flex: 1;
+  display: flex;
+  height: 100%;
+}
+
+/* ===== LEFT PANEL ===== */
+.left {
+  width: 300px;
+  background: #f0fdf4;
+  border-right: 1px solid #bbf7d0;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* Crop buttons */
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.crop-grid button {
+  background: #dcfce7;
+  border: 1px solid #22c55e;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.crop-grid button:hover {
+  background: #bbf7d0;
+}
+
+/* Suggest toggle */
+.toggle {
+  width: 100%;
+  margin: 12px 0;
+  padding: 8px;
+  background: #22c55e;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Suggestion box */
+.suggestion-box {
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.left input,
+.left select {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1px solid #a7f3d0;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right {
+  display: flex;
+  flex-direction: column;
+    height: 100%;
+  background: #f9fafb;
+}
+
+/* ===== CHAT AREA ===== */
+.chat {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+   padding: 16px;
+  background: #f9fafb;
+}
+
+/* Message wrapper */
+.ai-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Remove extra spacing */
+.ai-messages > div {
+  display: flex;
+  width: 100%;
+}
+
+/* ===== WhatsApp style bubbles ===== */
+.user-text {
+  margin-left: auto;
+  background: #22c55e;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px 12px 0 12px;
+  max-width: 70%;
+  font-size: 14px;
+}
+
+.bot-card {
+  margin-right: auto;
+  background: #e5e7eb;
+  color: #111827;
+  padding: 10px 14px;
+  border-radius: 12px 12px 12px 0;
+  max-width: 70%;
+  font-size: 14px;
+}
+
+/* ===== INPUT BAR ===== */
+.input {
+   display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #d9f5d9;
+  background: #ffffff;
+  position: sticky;
+  bottom: 0;
+}
+
+.input input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #a7f3d0;
+}
+
+.input button {
+  margin-left: 8px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  background: #22c55e;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input button:hover {
+  background: #16a34a;
+}
+/* RIGHT PANEL */
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f9fafb;
+}
+
+/* CHAT SCROLL AREA */
+.chat {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MESSAGE WRAPPER */
+.ai-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Each message row */
+.ai-messages > div {
+  display: flex;
+  width: 100%;
+}
+
+/* ===== USER MESSAGE (RIGHT SIDE) ===== */
+.user-text {
+  margin-left: auto;
+  background: #dcf8c6;           /* WhatsApp green */
+  color: #111;
+  padding: 10px 14px;
+  border-radius: 16px 16px 0 16px;
+  max-width: 68%;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+/* ===== BOT MESSAGE (LEFT SIDE) ===== */
+.bot-card {
+  margin-right: auto;
+  background: #ffffff;
+  color: #111;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 0;
+  max-width: 68%;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+/* Remove unwanted background blocks */
+.ai-right,
+.ai-body,
+.ai-messages {
+  background: transparent;
+  padding: 0;
+}
+
+/* INPUT BAR */
+.input {
+  display: flex;
+  padding: 8px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.input input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #d1fae5;
+}
+
+.input button {
+  margin-left: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input button:hover {
+  background: #16a34a;
+}

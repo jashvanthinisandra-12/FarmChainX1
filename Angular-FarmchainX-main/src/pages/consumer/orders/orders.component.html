@@ -1,0 +1,48 @@
+<div class="container mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">My Orders</h1>
+
+  @if(myOrders().length > 0) {
+    <div class="space-y-6">
+      @for(order of myOrders(); track order.id) {
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex flex-col md:flex-row justify-between md:items-center border-b pb-4 mb-4">
+            <div>
+              <p class="text-sm text-gray-500">Order ID: <span class="font-medium text-gray-800">{{ order.id }}</span></p>
+              <p class="text-sm text-gray-500">Batch ID: <span class="font-medium text-gray-800">{{ order.batchId }}</span></p>
+            </div>
+            <div class="mt-2 md:mt-0 text-left md:text-right">
+              <p class="text-lg font-bold"
+                 [class]="{
+                    'text-yellow-600': order.status === 'Pending' || order.status === 'Confirmed',
+                    'text-blue-600': order.status === 'Picking & Packing' || order.status === 'Shipped (hub)' || order.status === 'Out for delivery',
+                    'text-green-600': order.status === 'Delivered',
+                    'text-red-600': order.status === 'Rejected'
+                 }">
+                {{ order.status }}
+              </p>
+              <p class="text-sm text-gray-500">Expected: {{ order.expectedDelivery }}</p>
+            </div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row md:items-center gap-4">
+            <img [src]="order.batchDetails?.cropImage || 'https://picsum.photos/200/200'" alt="Crop Image" class="w-24 h-24 object-cover rounded-md">
+            <div class="flex-grow">
+              <h3 class="text-xl font-bold">{{ order.batchDetails?.cropName }}</h3>
+              <p class="text-gray-600">Qty: {{ order.quantityOrdered }} {{ order.unit }}</p>
+              <p class="text-gray-600">Total Cost: ${{ order.totalCost.toFixed(2) }}</p>
+            </div>
+            <div class="self-start md:self-center">
+              <button (click)="viewTraceability(order.id, order.batchId)" class="bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition">
+                View Traceability
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center p-12 bg-white rounded-lg shadow-md">
+      <h3 class="text-xl text-gray-700">You have not placed any orders yet.</h3>
+    </div>
+  }
+</div>

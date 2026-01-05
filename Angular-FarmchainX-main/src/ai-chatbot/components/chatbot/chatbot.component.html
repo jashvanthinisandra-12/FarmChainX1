@@ -1,0 +1,67 @@
+
+<!-- Floating Action Button -->
+<button class="chatbot-fab" (click)="toggle()">💬</button>
+
+<!-- Chat popup -->
+<div class="chatbot-popup" *ngIf="open">
+  <!-- Header -->
+  <div class="chatbot-header">
+    {{ role }} AI
+    <button class="close-btn" (click)="toggle()">✖</button>
+  </div>
+
+  <!-- Chat messages -->
+  <div class="chatbot-body">
+    <div *ngFor="let m of chat.messages()"
+         class="chat-row"
+         [class.right]="m.sender === 'user'"
+         [class.left]="m.sender === 'ai'">
+      <div class="chat-bubble">
+        {{ chat.streamingText() && m === chat.messages().at(-1)
+           ? chat.streamingText()
+           : m.text }}
+      </div>
+    </div>
+
+    <div *ngIf="chat.typing()" class="chat-row left">
+      <div class="chat-bubble typing">AI is typing...</div>
+    </div>
+
+    <div #end></div>
+  </div>
+
+ 
+
+<!-- Footer -->
+<div class="chatbot-footer" [class.listening]="voice.listening()">
+
+  <!-- Mic Button -->
+ <button
+  class="mic-btn"
+  [class.active]="voice.listening()"
+  (click)="voice.listening()
+    ? voice.stop()
+    : voice.start(onVoiceResult.bind(this))">
+  🎤
+</button>
+
+
+  <!-- Voice Wave Animation -->
+  <div class="voice-wave" *ngIf="voice.listening()">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Input -->
+  <textarea
+    [(ngModel)]="input"
+    [placeholder]="voice.listening() ? 'Listening…' : 'Message Farmer AI…'"
+    rows="1"
+    [disabled]="voice.listening()">
+  </textarea>
+
+  <!-- Send -->
+  <button class="send-btn" (click)="send()">➤</button>
+</div>
+
+
+</div>

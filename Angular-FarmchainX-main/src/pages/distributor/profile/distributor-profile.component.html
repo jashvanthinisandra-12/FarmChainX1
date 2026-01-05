@@ -1,0 +1,127 @@
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+  <!-- Page Title -->
+  <h1 class="text-3xl font-bold text-green-800 text-center mb-10">
+    🏢 Distributor Profile
+  </h1>
+
+  <!-- Profile Form Card -->
+  <div class="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Company Name -->
+        <div>
+          <label for="companyName" class="block text-sm font-medium text-gray-700 mb-1">
+            Company Name
+          </label>
+          <input id="companyName" type="text" formControlName="companyName"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+            Email
+          </label>
+          <input id="email" type="email" formControlName="email"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+            Phone
+          </label>
+          <input id="phone" type="text" formControlName="phone"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Alternate Phone -->
+        <div>
+          <label for="alternatePhone" class="block text-sm font-medium text-gray-700 mb-1">
+            Alternate Phone
+          </label>
+          <input id="alternatePhone" type="text" formControlName="alternatePhone"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Warehouse Address -->
+        <div class="md:col-span-2">
+          <label for="warehouseAddress" class="block text-sm font-medium text-gray-700 mb-1">
+            Warehouse Address
+          </label>
+          <input id="warehouseAddress" type="text" formControlName="warehouseAddress"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Country -->
+        <div>
+          <label for="country" class="block text-sm font-medium text-gray-700 mb-1">
+            Country
+          </label>
+          <input id="country" type="text" formControlName="country"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- State -->
+        <div>
+          <label for="state" class="block text-sm font-medium text-gray-700 mb-1">
+            State
+          </label>
+          <input id="state" type="text" formControlName="state"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- City -->
+        <div>
+          <label for="city" class="block text-sm font-medium text-gray-700 mb-1">
+            City
+          </label>
+          <input id="city" type="text" formControlName="city"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- Pincode -->
+        <div>
+          <label for="pincode" class="block text-sm font-medium text-gray-700 mb-1">
+            Pincode
+          </label>
+          <input id="pincode" type="text" formControlName="pincode"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <!-- License Number -->
+        <div class="md:col-span-2">
+          <label for="licenseNumber" class="block text-sm font-medium text-gray-700 mb-1">
+            License Number
+          </label>
+          <input id="licenseNumber" type="text" formControlName="licenseNumber"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2
+                   focus:outline-none focus:ring-2 focus:ring-green-500"/>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="mt-8 flex justify-center">
+        <button type="submit" [disabled]="profileForm.invalid"
+          class="bg-green-600 hover:bg-green-700 text-white font-semibold
+                 py-3 px-8 rounded-lg transition
+                 disabled:opacity-50 disabled:cursor-not-allowed">
+          Save Changes
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

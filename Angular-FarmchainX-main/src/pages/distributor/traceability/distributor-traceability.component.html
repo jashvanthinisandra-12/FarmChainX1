@@ -1,0 +1,145 @@
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+  <!-- Page Title -->
+  <h1 class="text-3xl font-bold text-green-800 text-center mb-10">
+    🔍 Traceability Center
+  </h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- Add Trace Record Column -->
+    <div>
+      <div class="bg-white p-8 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-gray-700 mb-6">Add Trace Record</h2>
+        <form [formGroup]="traceForm" (ngSubmit)="onTraceSubmit()">
+          <div class="space-y-5">
+
+            <!-- Batch Selector -->
+            <div>
+              <label for="batchId" class="block text-sm font-medium text-gray-700 mb-1">
+                Choose Batch
+              </label>
+              <select id="batchId" formControlName="batchId" class="w-full border border-gray-300 rounded-lg px-4 py-2
+                  focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="" disabled>Select a batch</option>
+                @for(batch of assignedBatches(); track batch.id) {
+                  <option [value]="batch.id">{{ batch.cropName }} - ID: {{ batch.id }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Event Type -->
+            <div>
+              <label for="eventType" class="block text-sm font-medium text-gray-700 mb-1">Event Type</label>
+              <select id="eventType" formControlName="eventType" class="w-full border border-gray-300 rounded-lg px-4 py-2
+                  focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option>Warehouse In</option>
+                <option>Warehouse Out</option>
+              </select>
+            </div>
+
+            <!-- Quantity -->
+            <div>
+              <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+              <div class="flex items-center gap-2">
+                <input id="quantity" type="number" formControlName="quantity"
+                       class="flex-1 border border-gray-300 rounded-lg px-4 py-2
+                              focus:outline-none focus:ring-2 focus:ring-green-500"/>
+                <select formControlName="unit" class="border border-gray-300 rounded-lg px-2 py-2
+                        focus:outline-none focus:ring-2 focus:ring-green-500">
+                  <option>g</option>
+                  <option>kg</option>
+                  <option>tons</option>
+                  <option>other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div>
+              <label for="location" class="block text-sm font-medium text-gray-700 mb-1">
+                Location (e.g., Warehouse A)
+              </label>
+              <input id="location" type="text" formControlName="location"
+                     class="w-full border border-gray-300 rounded-lg px-4 py-2
+                            focus:outline-none focus:ring-2 focus:ring-green-500"/>
+            </div>
+
+            <!-- Handled By -->
+            <div>
+              <label for="handledBy" class="block text-sm font-medium text-gray-700 mb-1">
+                Handled By
+              </label>
+              <input id="handledBy" type="text" formControlName="handledBy" readonly
+                     class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100"/>
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <div class="mt-6 flex justify-center">
+            <button type="submit" [disabled]="traceForm.invalid"
+                    class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition
+                           disabled:opacity-50 disabled:cursor-not-allowed">
+              Add Record
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Track Batch Column -->
+    <div>
+      <div class="bg-white p-8 rounded-xl shadow-lg">
+        <h2 class="text-xl font-semibold text-gray-700 mb-6">Track Batch</h2>
+
+        <!-- Batch ID Input -->
+        <div class="mb-6">
+          <label for="batchIdTrack" class="block text-sm font-medium text-gray-700 mb-1">
+            Enter Batch ID
+          </label>
+          <div class="flex gap-2">
+            <input id="batchIdTrack" type="text" #batchInput placeholder="e.g., BCH-1"
+                   class="flex-1 border border-gray-300 rounded-lg px-4 py-2
+                          focus:outline-none focus:ring-2 focus:ring-green-500"/>
+            <button (click)="trackBatch(batchInput.value)"
+                    class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-lg transition">
+              Track
+            </button>
+          </div>
+        </div>
+
+        <!-- Trace History -->
+        <div>
+          <h3 class="text-lg font-semibold text-gray-700 mb-4">
+            Trace History for: <span class="text-green-700">{{ trackedBatchId() || 'N/A' }}</span>
+          </h3>
+
+          @if(traceHistory().length > 0) {
+            <ol class="relative border-l border-gray-200">
+              @for(record of traceHistory(); track record.id) {
+                <li class="mb-8 ml-6">
+                  <span class="absolute w-3 h-3 bg-green-600 rounded-full mt-1.5 -left-1.5 border border-white"></span>
+                  <time class="block mb-1 text-sm text-gray-400">{{ record.timestamp.toLocaleString() }}</time>
+                  <h4 class="text-md font-semibold text-gray-900">{{ record.eventType }}</h4>
+                  <p class="text-gray-500 text-sm">Location: {{ record.location }}</p>
+                  <p class="text-gray-500 text-sm">Handled by: {{ record.handledBy }}</p>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="text-center text-gray-500 p-4 border rounded-md">
+              @if(searchPerformed()){
+                No trace history found for this batch ID.
+              } @else {
+                Enter a batch ID and click Track to see its history.
+              }
+            </p>
+          }
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

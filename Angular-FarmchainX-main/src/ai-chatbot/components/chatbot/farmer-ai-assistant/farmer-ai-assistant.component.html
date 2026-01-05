@@ -1,0 +1,117 @@
+<div *ngIf="open" class="overlay" (click)="closePopup()"></div>
+
+<div *ngIf="open" class="assistant" (click)="$event.stopPropagation()">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span>🌱 AI Farming Assistant</span>
+    <button (click)="closePopup()">✖</button>
+  </div>
+
+  <div class="content">
+
+    <!-- LEFT PANEL -->
+    <div class="left">
+
+      <h4>🌱 Popular Crops</h4>
+            <div class="crop-grid">
+        <button *ngFor="let c of crops" (click)="selectCrop(c)">
+          <span class="emoji">
+            {{
+              c === 'Paddy' ? '🌾' :
+              c === 'Wheat' ? '🌾' :
+              c === 'Maize' ? '🌽' :
+              c === 'Millet' ? '🌿' :
+              c === 'Tomato' ? '🍅' :
+              c === 'Potato' ? '🥔' :
+              c === 'Onion' ? '🧅' :
+              c === 'Carrot' ? '🥕' :
+              c === 'Cabbage' ? '🥬' :
+              c === 'Spinach' ? '🌱' :
+             ''
+            }}
+          </span>
+          {{ c }}
+        </button>
+      </div>
+        <button class="toggle" (click)="showSuggestion = !showSuggestion">
+    🌱 Crop Suggestion
+  </button>
+
+  <div *ngIf="showSuggestion" class="suggestion-box">
+
+
+      <h4>🧑‍🌾 Land Details</h4>
+
+      <select [(ngModel)]="land.soil">
+        <option value="">🌍 Select Soil</option>
+        <option>Sandy</option>
+        <option>Clay</option>
+        <option>Loamy</option>
+        <option>Red Soil</option>
+        <option>Alluvial</option>
+        <option>Black Soil</option>
+      </select>
+
+      <div class="row">
+       
+        <input type="number" placeholder="Area" [(ngModel)]="land.area">
+        <select [(ngModel)]="land.unit">
+          <option>Acres</option>
+          <option>Hectares</option>
+          <option>Square meter</option>
+
+        </select>
+      </div>
+
+      <select [(ngModel)]="land.season">
+        <option value="">☀️ Select Season</option>
+        <option>Kharif</option>
+        <option>Rabi</option>
+        <option>Zaid</option>
+      </select>
+
+      <button class="suggest" (click)="submitLand()">🌱 Get Suggestions</button>
+    </div>
+</div>
+  <!-- RIGHT PANEL -->
+<div class="right">
+
+  <div class="chat">
+    <div class="ai-messages">
+
+      <div *ngFor="let m of messages"
+           class="message-row"
+           [ngClass]="m.sender === 'user' ? 'row-user' : 'row-bot'">
+
+        <!-- BOT MESSAGE -->
+        <div *ngIf="m.sender === 'bot'" class="bot-card">
+          <ng-container *ngIf="m.points; else botText">
+            <div *ngFor="let p of m.points">• {{ p }}</div>
+          </ng-container>
+          <ng-template #botText>{{ m.text }}</ng-template>
+        </div>
+
+        <!-- USER MESSAGE -->
+        <div *ngIf="m.sender === 'user'" class="user-text">
+          {{ m.text }}
+        </div>
+
+      </div>
+
+  
+    </div>
+   
+  </div>
+ <!-- INPUT -->
+  <div class="input">
+    <input name="userInput"
+  [(ngModel)]="input"
+  (keyup.enter)="ask()"
+  placeholder="Ask about any crop... 🌾">
+    <button (click)="ask()">Send</button>
+  </div>
+  
+
+</div>
+

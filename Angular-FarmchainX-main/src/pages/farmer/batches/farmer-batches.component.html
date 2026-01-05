@@ -1,0 +1,228 @@
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+  <!-- Page Title -->
+  <h1 class="text-4xl font-bold text-center text-green-700 mb-10">
+    📦 Manage Batches
+  </h1>
+
+  <!-- Create Batch Form -->
+  <div class="bg-white p-8 rounded-xl shadow-lg max-w-6xl mx-auto mb-12">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">
+      Create New Batch
+    </h2>
+
+    <form [formGroup]="batchForm" (ngSubmit)="onSubmit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Select Crop -->
+        <div>
+          <label for="crop" class="block text-sm font-medium text-gray-600 mb-1">
+            Select Crop
+          </label>
+          <select
+            id="crop"
+            formControlName="cropId"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          >
+            <option value="" disabled>Choose a crop</option>
+            @for (crop of farmerCrops(); track crop.id) {
+              <option [value]="crop.id">
+                {{ crop.cropName }} ({{ crop.fieldLocation }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <!-- Farmer -->
+        <div>
+          <label for="farmer" class="block text-sm font-medium text-gray-600 mb-1">
+            Farmer
+          </label>
+          <input
+            id="farmer"
+            type="text"
+            formControlName="farmer"
+            readonly
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 bg-gray-100"
+          />
+        </div>
+
+        <!-- Quantity -->
+        <div>
+          <label for="quantity" class="block text-sm font-medium text-gray-600 mb-1">
+            Quantity
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="quantity"
+              type="number"
+              formControlName="quantity"
+              class="w-full rounded-lg border border-gray-300 px-4 py-2
+                     focus:ring-2 focus:ring-green-500 focus:outline-none"
+            />
+            <select
+              formControlName="unit"
+              class="w-28 rounded-lg border border-gray-300 px-2 py-2
+                     focus:ring-2 focus:ring-green-500 focus:outline-none"
+            >
+              <option>g</option>
+              <option>kg</option>
+              <option>tons</option>
+              <option>other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cost per Unit -->
+        <div>
+          <label for="costPerUnit" class="block text-sm font-medium text-gray-600 mb-1">
+            Cost per Unit ($)
+          </label>
+          <input
+            id="costPerUnit"
+            type="number"
+            formControlName="costPerUnit"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Harvest Date -->
+        <div>
+          <label for="harvestDate" class="block text-sm font-medium text-gray-600 mb-1">
+            Harvest Date
+          </label>
+          <input
+            id="harvestDate"
+            type="date"
+            formControlName="harvestDate"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Pesticide Name -->
+        <div>
+          <label for="pesticideName" class="block text-sm font-medium text-gray-600 mb-1">
+            Pesticide / Fertilizer Name
+          </label>
+          <input
+            id="pesticideName"
+            type="text"
+            formControlName="pesticideName"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Pesticide Type -->
+        <div>
+          <label for="pesticideType" class="block text-sm font-medium text-gray-600 mb-1">
+            Type
+          </label>
+          <select
+            id="pesticideType"
+            formControlName="pesticideType"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          >
+            <option>Chemical</option>
+            <option>Organic</option>
+            <option>Bio</option>
+          </select>
+        </div>
+
+        <!-- Crop Image -->
+        <div>
+          <label for="cropImage" class="block text-sm font-medium text-gray-600 mb-1">
+            Crop Image
+          </label>
+          <input
+            id="cropImage"
+            type="file"
+            (change)="onFileChange($event)"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2
+                   file:bg-green-50 file:border-0 file:px-4 file:py-2
+                   file:rounded-lg file:text-green-700 hover:file:bg-green-100"
+          />
+        </div>
+
+      </div>
+
+      <!-- Submit Button -->
+      <div class="mt-8">
+        <button
+          type="submit"
+          [disabled]="batchForm.invalid"
+          class="bg-green-600 hover:bg-green-700 text-white font-semibold
+                 py-3 px-8 rounded-lg transition
+                 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Create Batch
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Batches Table -->
+  <div class="bg-white p-8 rounded-xl shadow-lg max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">
+      My Batches
+    </h2>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm text-left">
+        <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3">Batch ID</th>
+            <th class="px-4 py-3">Crop</th>
+            <th class="px-4 py-3">Quantity</th>
+            <th class="px-4 py-3">Harvest Date</th>
+            <th class="px-4 py-3">Pesticide</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Cost / Unit</th>
+            <th class="px-4 py-3">Total Cost</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (batch of farmerBatches(); track batch.id) {
+            <tr class="border-b hover:bg-gray-50">
+              <td class="px-4 py-3">{{ batch.id }}</td>
+              <td class="px-4 py-3 font-medium text-gray-900">
+                {{ batch.cropName }}
+              </td>
+              <td class="px-4 py-3">
+                {{ batch.quantity }} {{ batch.unit }}
+              </td>
+              <td class="px-4 py-3">{{ batch.harvestDate }}</td>
+              <td class="px-4 py-3">{{ batch.pesticideName }}</td>
+              <td class="px-4 py-3">
+                <span
+                  class="px-2 py-1 rounded-full text-xs
+                         bg-green-100 text-green-700"
+                >
+                  {{ batch.pesticideType }}
+                </span>
+              </td>
+              <td class="px-4 py-3">${{ batch.costPerUnit }}</td>
+              <td class="px-4 py-3 font-semibold text-green-700">
+                ${{ (batch.costPerUnit * batch.quantity).toFixed(2) }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="text-center py-6 text-gray-500">
+                No batches created yet 📦
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

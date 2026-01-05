@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-gray-100 py-10 px-4">
+
+  <!-- Page Title -->
+  <h1 class="text-4xl font-bold text-center text-green-700 mb-10">
+    🌾 Farmer Profile
+  </h1>
+
+  <!-- Profile Form -->
+  <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">
+      Edit Profile
+    </h2>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <div class="space-y-6">
+
+        <!-- Farmer Name -->
+        <div>
+          <label for="farmerName" class="block text-sm font-medium text-gray-600 mb-1">
+            Farmer Name
+          </label>
+          <input
+            id="farmerName"
+            type="text"
+            formControlName="farmerName"
+            placeholder="Enter farmer name"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label for="location" class="block text-sm font-medium text-gray-600 mb-1">
+            Location
+          </label>
+          <input
+            id="location"
+            type="text"
+            formControlName="location"
+            placeholder="Village / City"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Phone Number -->
+        <div>
+          <label for="phoneNumber" class="block text-sm font-medium text-gray-600 mb-1">
+            Phone Number
+          </label>
+          <input
+            id="phoneNumber"
+            type="text"
+            formControlName="phoneNumber"
+            placeholder="10-digit phone number"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2
+                   focus:ring-2 focus:ring-green-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="profileForm.invalid"
+          class="w-full bg-green-600 hover:bg-green-700 text-white
+                 font-semibold py-3 rounded-lg transition
+                 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Save Profile
+        </button>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- Saved Profile -->
+  <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto mt-10">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">
+      Saved Profile Details
+    </h2>
+
+    @if (savedProfile()) {
+      <div class="space-y-4">
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-medium text-gray-600">Farmer Name</span>
+          <span class="text-gray-800">{{ savedProfile()?.farmerName }}</span>
+        </div>
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-medium text-gray-600">Location</span>
+          <span class="text-gray-800">{{ savedProfile()?.location }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="font-medium text-gray-600">Phone Number</span>
+          <span class="text-gray-800">{{ savedProfile()?.phoneNumber }}</span>
+        </div>
+
+      </div>
+    } @else {
+      <p class="text-center text-gray-500">
+        No profile saved yet. Please fill the form above 👆
+      </p>
+    }
+
+  </div>
+
+</div>
